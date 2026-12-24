@@ -1,0 +1,46 @@
+{
+  "name": "auren-music",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "dev": "npm run build && wrangler dev --ip 127.0.0.1 --port 8787 --log-level error",
+    "ui": "vite --host 127.0.0.1",
+    "build": "npm run typecheck && vite build && node scripts/cache.mjs",
+    "typecheck": "tsc -p tsconfig.json && tsc -p server/tsconfig.json && tsc -p tests/tsconfig.json",
+    "test": "vitest run tests/unit",
+    "test:e2e": "playwright test",
+    "deploy": "node scripts/free-deploy.mjs",
+    "setup:free": "node scripts/free-deploy.mjs",
+    "check:free": "node scripts/free-deploy.mjs --check"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource/instrument-serif": "^5.2.0",
+    "idb": "^8.0.3",
+    "jose": "^6.1.0",
+    "lucide-react": "^1.52.0",
+    "music-metadata": "^13.6.2",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "strtok3": "^10.10.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@playwright/test": "^1.62.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "fake-indexeddb": "^6.0.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.176.0"
+  }
+}
